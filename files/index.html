@@ -58,6 +58,7 @@ h2{font-size:18px;margin:22px 2px 10px}
 .warn{background:#FFF1C9;color:#1C2B22;border-left:5px solid #E0A526;border-radius:10px;padding:10px 12px;margin-top:16px;font-weight:600}
 .lg{width:30px;height:30px;border-radius:8px;vertical-align:-8px;margin-right:8px}
 .due{color:#E8832A}
+.amt.neg{color:var(--r)}
 .empty{color:var(--mut);padding:24px 4px}
 .pinbox{text-align:center;padding:40px 10px}.pinbox .lock{font-size:54px}
 .pinbox input{display:block;margin:14px auto;width:200px;font:800 30px 'Mukta',sans-serif;letter-spacing:8px;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
@@ -97,6 +98,7 @@ function draw(s){
   h+='<div class="hero '+(up?'up':'down')+'"><small>अभी तक का फायदा</small><div class="big">'+(up?'+':'-')+fmt(s.profit)+'</div><div class="sub">'+(up?'आप फायदे में हैं':'आप घाटे में हैं')+'</div></div>';
   h+='<div class="tiles"><div class="tile"><small>कमाई (एडवांस मिलाकर)</small><b class="pos">'+fmt(s.inc)+'</b></div><div class="tile"><small>खर्चा</small><b class="neg">'+fmt(s.exp)+'</b>'+(s.exp?'':'<i>मजदूरी और दवाई अभी जुड़ी नहीं</i>')+'</div></div>';
   var mx=1;s.sections.forEach(function(c){mx=Math.max(mx,c.inc)});
+  if(s.labour&&(s.labour.cost||s.labour.workers)){var lb=s.labour;h+='<div class="card" style="--c:#B3261E;margin-top:12px"><div class="top"></div><div class="in"><div class="hd"><div class="ic">👷</div><b>मजदूर</b><div class="amt neg">'+fmt(lb.cost)+'</div></div><div class="chips"><span class="chip">'+Math.round(lb.workers).toLocaleString('en-IN')+' मजदूर लगे</span><span class="chip">'+lb.days+' दिन</span><span class="chip">औसत '+fmt(lb.workers?lb.cost/lb.workers:0)+' प्रति मजदूर</span></div></div></div>'}
   h+='<h2>हर हिसाब अलग-अलग</h2>';
   s.sections.forEach(function(c){
     var ch=[];
