@@ -5,7 +5,6 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
  "background_color": "#EEF3E6",
  "theme_color": "#1B5E20",
  "lang": "hi",
@@ -28,5 +27,7 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "id": "./",
+ "prefer_related_applications": false
 }

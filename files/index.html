@@ -102,7 +102,8 @@ function draw(s){
   if(s.labour&&(s.labour.cost||s.labour.days)){var lb=s.labour;
   h+='<div class="card" style="--c:#B3261E;margin-top:12px"><div class="top"></div><div class="in"><div class="hd"><div class="ic">👷</div><b>मजदूर का खर्चा</b><div class="amt neg">'+fmt(lb.cost)+'</div></div>'+
    '<div class="chips"><span class="chip">👥 '+lb.people+' मजदूर</span><span class="chip">📅 '+lb.workDays+' दिन काम</span><span class="chip">'+lb.days+' मजदूर-दिन</span><span class="chip">औसत '+fmt(lb.days?lb.cost/lb.days:0)+' रोज़</span></div>'+
-   '<div class="chips"><span class="chip g">✅ दिया हुआ '+fmt(lb.paid)+'</span><span class="chip r">🔴 बाकी देना '+fmt(lb.pending)+'</span>'+(lb.adv?'<span class="chip">एडवांस दिया '+fmt(lb.adv)+'</span>':'')+'</div>'+
+   '<div class="chips"><span class="chip g">✅ दिया हुआ '+fmt(lb.paid)+'</span><span class="chip r">🔴 पेंडिंग मजदूरी '+fmt(lb.pending)+'</span>'+(lb.adv?'<span class="chip">💸 एडवांस दिया '+fmt(lb.adv)+'</span>':'')+'</div>'+
+   '<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--chip)"><div style="font-size:13px;color:var(--mut)">असली बाकी देना (एडवांस घटाकर)</div><b class="neg" style="font-size:22px">'+fmt(lb.owe)+'</b>'+(lb.recv?' <span class="chip g">मजदूरों से लेना '+fmt(lb.recv)+'</span>':'')+'<div style="font-size:12px;color:var(--mut);margin-top:2px">'+esc(lb.src||'')+'</div></div>'+
    (lb.last?'<div style="color:var(--mut);font-size:13px;margin-top:8px">आखिरी एंट्री: '+lb.last+'</div>':'')+'</div></div>';
   var ck=Object.keys(lb.crops||{});
   if(ck.length){var cmx=1;ck.forEach(function(k){cmx=Math.max(cmx,lb.crops[k].cost)});
