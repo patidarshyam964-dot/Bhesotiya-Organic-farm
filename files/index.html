@@ -59,6 +59,7 @@ h2{font-size:18px;margin:22px 2px 10px}
 .lg{width:30px;height:30px;border-radius:8px;vertical-align:-8px;margin-right:8px}
 .due{color:#E8832A}
 .amt.neg{color:var(--r)}
+.chip.g{color:var(--g)}.chip.r{color:var(--r)}
 .empty{color:var(--mut);padding:24px 4px}
 .pinbox{text-align:center;padding:40px 10px}.pinbox .lock{font-size:54px}
 .pinbox input{display:block;margin:14px auto;width:200px;font:800 30px 'Mukta',sans-serif;letter-spacing:8px;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
@@ -98,7 +99,20 @@ function draw(s){
   h+='<div class="hero '+(up?'up':'down')+'"><small>अभी तक का फायदा</small><div class="big">'+(up?'+':'-')+fmt(s.profit)+'</div><div class="sub">'+(up?'आप फायदे में हैं':'आप घाटे में हैं')+'</div></div>';
   h+='<div class="tiles"><div class="tile"><small>कमाई (एडवांस मिलाकर)</small><b class="pos">'+fmt(s.inc)+'</b></div><div class="tile"><small>खर्चा</small><b class="neg">'+fmt(s.exp)+'</b>'+(s.exp?'':'<i>मजदूरी और दवाई अभी जुड़ी नहीं</i>')+'</div></div>';
   var mx=1;s.sections.forEach(function(c){mx=Math.max(mx,c.inc)});
-  if(s.labour&&(s.labour.cost||s.labour.workers)){var lb=s.labour;h+='<div class="card" style="--c:#B3261E;margin-top:12px"><div class="top"></div><div class="in"><div class="hd"><div class="ic">👷</div><b>मजदूर</b><div class="amt neg">'+fmt(lb.cost)+'</div></div><div class="chips"><span class="chip">'+Math.round(lb.workers).toLocaleString('en-IN')+' मजदूर लगे</span><span class="chip">'+lb.days+' दिन</span><span class="chip">औसत '+fmt(lb.workers?lb.cost/lb.workers:0)+' प्रति मजदूर</span></div></div></div>'}
+  if(s.labour&&(s.labour.cost||s.labour.days)){var lb=s.labour;
+  h+='<div class="card" style="--c:#B3261E;margin-top:12px"><div class="top"></div><div class="in"><div class="hd"><div class="ic">👷</div><b>मजदूर का खर्चा</b><div class="amt neg">'+fmt(lb.cost)+'</div></div>'+
+   '<div class="chips"><span class="chip">👥 '+lb.people+' मजदूर</span><span class="chip">📅 '+lb.workDays+' दिन काम</span><span class="chip">'+lb.days+' मजदूर-दिन</span><span class="chip">औसत '+fmt(lb.days?lb.cost/lb.days:0)+' रोज़</span></div>'+
+   '<div class="chips"><span class="chip g">✅ दिया हुआ '+fmt(lb.paid)+'</span><span class="chip r">🔴 बाकी देना '+fmt(lb.pending)+'</span>'+(lb.adv?'<span class="chip">एडवांस दिया '+fmt(lb.adv)+'</span>':'')+'</div>'+
+   (lb.last?'<div style="color:var(--mut);font-size:13px;margin-top:8px">आखिरी एंट्री: '+lb.last+'</div>':'')+'</div></div>';
+  var ck=Object.keys(lb.crops||{});
+  if(ck.length){var cmx=1;ck.forEach(function(k){cmx=Math.max(cmx,lb.crops[k].cost)});
+    h+='<h2>फसल के हिसाब से मजदूरी</h2><div class="list" style="padding-top:14px">';
+    ck.sort(function(a,b){return lb.crops[b].cost-lb.crops[a].cost}).forEach(function(k){h+='<div class="row"><div class="t"><span>'+esc(k)+' <small style="color:var(--mut)">· '+lb.crops[k].days+' मजदूर-दिन</small></span><span>'+fmt(lb.crops[k].cost)+'</span></div><div class="bar2"><i style="width:'+(lb.crops[k].cost/cmx*100)+'%"></i></div></div>'});
+    h+='</div>'}
+  if(lb.top&&lb.top.length){h+='<h2>किसने कितना काम किया</h2><div class="list">';
+    lb.top.forEach(function(t){h+='<div class="rec"><div class="e">👤</div><div class="m">'+esc(t.n)+'<span>'+t.d+' दिन काम'+(t.pending?' · बाकी '+fmt(t.pending):'')+'</span></div><b class="neg">'+fmt(t.c)+'</b></div>'});
+    h+='</div>'}
+}
   h+='<h2>हर हिसाब अलग-अलग</h2>';
   s.sections.forEach(function(c){
     var ch=[];
