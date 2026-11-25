@@ -117,8 +117,8 @@ function draw(s){
   h+='<h2>हर हिसाब अलग-अलग</h2>';
   s.sections.forEach(function(c){
     var ch=[];
-    if(c.kg)ch.push(c.kg.toLocaleString('en-IN')+' kg');
-    if(c.rate)ch.push('औसत ₹'+c.rate+'/kg');
+    if(c.kg)ch.push(c.kg.toLocaleString('en-IN')+' '+(c.unit||'kg'));
+    if(c.rate)ch.push('औसत ₹'+c.rate+'/'+(c.unit||'kg'));
     if(c.adv)ch.push('एडवांस '+fmt(c.adv));
     if(c.book)ch.push(c.book+' बुकिंग');
     Object.keys(c.counts).forEach(function(k){ch.push(esc(k)+' '+Math.round(c.counts[k]).toLocaleString('en-IN'))});
