@@ -96,8 +96,8 @@ function draw(s){
   if(s.needPin){savePin('');askPin(s.msg);return}
   if(!s.count){A.innerHTML='<div class="empty">अभी कोई एंट्री नहीं. चैट डालो टैब में चैट paste करो.</div>';return}
   var up=s.profit>=0,h='';
-  h+='<div class="hero '+(up?'up':'down')+'"><small>अभी तक का फायदा</small><div class="big">'+(up?'+':'-')+fmt(s.profit)+'</div><div class="sub">'+(up?'आप फायदे में हैं':'आप घाटे में हैं')+'</div></div>';
-  h+='<div class="tiles"><div class="tile"><small>कमाई (एडवांस मिलाकर)</small><b class="pos">'+fmt(s.inc)+'</b></div><div class="tile"><small>खर्चा</small><b class="neg">'+fmt(s.exp)+'</b>'+(s.exp?'':'<i>मजदूरी और दवाई अभी जुड़ी नहीं</i>')+'</div></div>';
+  h+='<div class="hero up"><small>कमाई (एडवांस मिलाकर)</small><div class="big">'+fmt(s.inc)+'</div></div>';
+  h+='<div class="tiles"><div class="tile"><small>अभी तक का फायदा</small><b class="'+(up?'pos':'neg')+'">'+(up?'+':'-')+fmt(s.profit)+'</b><i>'+(up?'आप फायदे में हैं':'आप घाटे में हैं')+'</i></div><div class="tile"><small>खर्चा</small><b class="neg">'+fmt(s.exp)+'</b>'+(s.exp?'':'<i>मजदूरी और दवाई अभी जुड़ी नहीं</i>')+'</div></div>';
   var mx=1;s.sections.forEach(function(c){mx=Math.max(mx,c.inc)});
   if(s.labour&&(s.labour.cost||s.labour.days)){var lb=s.labour;
   h+='<div class="card" style="--c:#B3261E;margin-top:12px"><div class="top"></div><div class="in"><div class="hd"><div class="ic">👷</div><b>मजदूर का खर्चा</b><div class="amt neg">'+fmt(lb.cost)+'</div></div>'+
